@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مطعم شهاب الطائف - جازان</title>
+<style>
+body{font-family:sans-serif;background:#fff8f0;margin:0;text-align:center}
+header{background:#8b1a1a;color:#fff;padding:30px 15px}
+header h1{margin:0;font-size:32px}
+header p{margin:5px 0}
+.btn{display:inline-block;background:#ffb703;color:#000;padding:12px 22px;border-radius:30px;text-decoration:none;font-weight:bold;margin-top:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px;max-width:800px;margin:auto}
+.card{background:#fff;border:1px solid #eee;border-radius:15px;padding:12px;box-shadow:0 2px 8px #0001}
+.card img{width:100%;height:130px;object-fit:cover;border-radius:12px}
+.card h3{margin:10px 0 5px}
+.price{color:#8b1a1a;font-weight:bold;font-size:18px}
+footer{background:#222;color:#fff;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>🍖 مطعم شهاب الطائف</h1>
+<p>جازان - أطيب مندي ومظبي</p>
+<a class="btn" href="https://wa.me/966500000000">اطلب واتساب</a>
+</header>
+<h2>قائمة المنتجات</h2>
+<div class="grid">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600">
+<h3>مندي لحم</h3>
+<p>لحم طازج مع رز بسمتي</p>
+<div class="price">65 ر.س</div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=600">
+<h3>مظبي دجاج</h3>
+<p>دجاج على الحجر مع رز</p>
+<div class="price">35 ر.س</div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600">
+<h3>كبسة دجاج</h3>
+<p>كبسة سعودية أصلية</p>
+<div class="price">30 ر.س</div>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600">
+<h3>مشاوي مشكلة</h3>
+<p>كباب وأوصال وريش</p>
+<div class="price">55 ر.س</div>
+</div>
+</div>
+<footer>
+<p>📍 جازان - شارع الأمير سلطان</p>
+<p>📞 0500000000</p>
+</footer>
+</body>
+</html>
