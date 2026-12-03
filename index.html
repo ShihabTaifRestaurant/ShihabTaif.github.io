@@ -2,86 +2,72 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>مطعم شهاب الطائف | المنيو</title>
 <style>
-*{box-sizing:border-box;font-family:system-ui,Tahoma}
-body{margin:0;background:#FFF8EB;color:#222}
-header{background:#265E40;color:#fff;padding:24px 16px 20px;text-align:center}
-.logo{width:90px;height:90px;background:#fff;color:#265E40;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;margin:0 auto 10px}
-header h1{margin:0;font-size:26px}
-header p{color:#FFE3B0;margin:6px 0 0}
-.search{margin:14px;padding:0 14px}
-.search input{width:100%;padding:14px;border:1px solid #ddd;border-radius:16px;font-size:16px}
-.cats{display:flex;gap:8px;overflow:auto;padding:0 14px 10px}
-.cats button{white-space:nowrap;border:1px solid #ddd;background:#fff;padding:9px 16px;border-radius:999px;font-weight:700;cursor:pointer}
-.cats button.active{background:#265E40;color:#fff}
-.sec{padding:6px 14px}
-.sec h2{font-size:20px;border-right:5px solid #E8A020;padding-right:8px}
-.card{background:#fff;border:1px solid #eee;border-radius:16px;padding:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.card b{font-size:17px}
-.card small{color:#888}
-.price{color:#265E40;font-weight:900;font-size:18px;text-align:left}
-.add{background:#265E40;color:#fff;border:0;padding:8px 14px;border-radius:999px;margin-top:6px;cursor:pointer}
-.wa{position:fixed;bottom:14px;left:14px;right:14px;background:#25D366;color:#fff;text-align:center;padding:16px;border-radius:999px;font-weight:900;text-decoration:none;font-size:18px}
-.foot{padding:10px 14px 90px;text-align:center;color:#888}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,sans-serif;background:#fff8ec;color:#222}
+header{background:#8b1a1a;color:#fff;padding:22px 16px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:28px}header p{margin:6px 0 0;opacity:.9}
+.search{padding:12px}input{width:100%;padding:13px;border:2px solid #e8d5b5;border-radius:12px;font-size:16px;outline:none}
+.cats{display:flex;gap:8px;overflow:auto;padding:0 12px 8px;scrollbar-width:none}
+.cats button{white-space:nowrap;border:1px solid #e8d5b5;background:#fff;padding:9px 14px;border-radius:20px;cursor:pointer;font-size:14px}
+.cats button.active{background:#8b1a1a;color:#fff;border-color:#8b1a1a}
+.grid{padding:12px;display:grid;gap:12px;padding-bottom:110px}
+.card{background:#fff;border:1px solid #f0e2c8;border-radius:16px;padding:14px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.card b{font-size:16px}.card small{color:#888}
+.price{color:#8b1a1a;font-weight:800;font-size:18px;white-space:nowrap}
+.add{background:#8b1a1a;color:#fff;border:0;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer}
+h2{padding:0 12px;margin:18px 0 4px;font-size:20px;color:#8b1a1a}
+.cart{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid #eee;padding:12px;display:flex;gap:10px;align-items:center}
+.cart span{flex:1;font-weight:700}.wa{background:#25D366;color:#fff;border:0;padding:13px 18px;border-radius:12px;font-weight:800;font-size:16px;cursor:pointer}
+.clear{background:#eee;border:0;padding:10px;border-radius:10px}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">شهاب<br>الطائف</div>
-<h1>مطعم شهاب الطائف</h1>
-<p>فول • معصوب • مطبق • أطباق طائف • حفر الباطن</p>
-<p>0551003703</p>
-</header>
-<div class="search"><input id="q" oninput="filter()" placeholder="ابحث عن صنف... مثلاً فول، معصوب، كبدة"></div>
+<header><h1>مطعم شهاب الطائف</h1><p>أهلاً وسهلاً - اطلب من المنيو وارسله واتساب</p><p>0551003703</p></header>
+<div class="search"><input id="q" placeholder="ابحث عن طبق... فول، معصوب، مطبق..." oninput="render()"></div>
 <div class="cats" id="cats"></div>
-<div id="menu"></div>
-<div class="foot">مطعم شهاب الطائف - حفر الباطن - للطلب واتساب 0551003703</div>
-<a class="wa" href="https://wa.me/966551003703?text=السلام عليكم، أبي أطلب من مطعم شهاب" target="_blank">اطلب واتساب • 0551003703</a>
+<div id="list"></div>
+<div class="cart"><span id="total">السلة: 0 ريال | 0 طبق</span><button class="clear" onclick="clearCart()">مسح</button><button class="wa" onclick="order()">اطلب واتساب 📲</button></div>
 <script>
-const data={
-"الفول":[["فول جرة",6],["فول قلابة",6],["فول طاوة",8],["فول بالجبن",10],["فول بالعدس",10],["فول صناعي",10],["فول بالتونة",10],["فول مشكل",10]],
-"العدس":[["عدس جرة",6],["عدس طاوة",8],["عدس بالجبن",10],["عدس صناعي",10],["عدس بالحمص",10],["عدس بالتونة",10],["عدس مشكل",10]],
-"التونة":[["تونة",10],["تونة جبن",12],["تونة مع البيض",12],["تونة بالجبن والبيض",14],["تونة برازيليا",12],["تونة برازيليا جبن",14],["تونة بالفاصوليا",12],["تونة بالفاصوليا وبيض",14],["تونة بالفاصوليا وجبن",16],["تونة بالفاصوليا وبيض وجبن",16]],
-"البيض":[["لحسة",10],["شكشوكة عدني",8],["شكشوكة عدني جبن",10],["شكشوكة عدني بيض",10],["بيض طماط",8],["بيض فرن",8],["بيض عيون",8],["بيض سادة",7],["بيض بالجبن",10]],
-"المعصوب":[["معصوب ملكي",14],["معصوب ملكي قشطة",16],["معصوب عادي",12],["معصوب عادي عسل",8],["معصوب عادي تمر",10],["معصوب عرايسي",18]],
-"اللحم":[["لحم مقلقل",15],["لحم طماط",15],["لحم معصوب",15],["لحم جبن",17],["لحم عجس",17],["لحم مهيل",17],["لحم ماشي",17]],
-"البزلايا":[["بزلايا",10],["بزلايا بالجبن",12],["بزلايا بالبيض",12],["بزلايا بالجبن والبيض",14],["بزلايا بالتونة",14],["بزلايا باللحم",16]],
-"الكبدة":[["كبدة غنم",15],["كبدة غنم بالجبن",17],["كبدة غنم بالبيض",17],["كبدة بلدي",18],["كبدة بلدي بالجبن",20],["كبدة دجاج",12],["كبدة دجاج بالجبن",14]],
-"الإدمات":[["فاصوليا",10],["فاصوليا بالجبن",12],["فاصوليا بالبيض",12],["بازلاء",10],["ملوخية",10],["بامية",10],["بطاطس",10],["سبانخ",10]],
-"الدجاج":[["دجاج مقلقل",14],["دجاج بالطماط",14],["دجاج بالجبن",16],["دجاج بالبيض",16],["شاورما دجاج",12],["بروستد",15]],
-"أطباق الطائف":[["فول طائفي",12],["عدس طائفي",12],["فول جرة طائفي",14],["قلابة طائفي",14],["فول بالبيض طائفي",14],["فول بالجبن طائفي",16],["فول باللحم طائفي",20],["فول بالكبدة طائفي",20]],
-"المطبق":[["مطبق جبن",10],["مطبق بيض",10],["مطبق جبن وبيض",12],["مطبق خضار",10],["مطبق موز",10],["مطبق موز وجبن",12],["مطبق موز وقشطة",12],["مطبق موز وعسل",12],["مطبق لحم",14],["مطبق تونة",12],["مطبق تونة وجبن",14]],
-"الفتات":[["فتة تمر",12],["فتة عسل",12],["فتة سمن",10],["فتة قشطة",14],["فتة جبن",12],["فتة موز",12],["فتة لحم",16],["فتة دجاج",14]],
-"الخبز":[["خبز تميس",2],["خبز ملوح",3],["خبز تنور",2],["خبز بر",3],["خبز أبيض",2],["خبز شامي",2]],
-"المشروبات":[["شاي عدني",3],["شاي حليب",3],["قهوة تركي",4],["قهوة عربي",5],["عصير برتقال",6],["عصير مانجو",6],["مياه",2],["بيبسي",3]]
-};
-let active="الكل";
-function renderCats(){
-let html=`<button class="${active=='الكل'?'active':''}" onclick="setCat('الكل')">الكل</button>`;
-for(let k in data) html+=`<button class="${active==k?'active':''}" onclick="setCat('${k}')">${k}</button>`;
-document.getElementById('cats').innerHTML=html;
-}
-function setCat(c){active=c;renderCats();render();}
+const data=[
+["الفول",[["فول جرة",6],["فول قلابة",6],["فول طاوة",8],["فول بالجبن",10],["فول بالحمص",10],["فول صنعاني",10],["فول بالتونة",10],["فول مشكل",10]]],
+["العدس",[["عدس جرة",6],["عدس طاوة",8],["عدس بالجبن",10],["عدس صنعاني",10],["عدس بالحمص",10],["عدس بالتونة",10],["عدس مشكل",10]]],
+["التونة",[["تونة",10],["تونة جبن",12],["تونة مع البيض",12],["تونة بالجبن والبيض",14],["تونة برازيليا",12],["تونة برازيليا جبن",14],["تونة بالفاصوليا والبيض والجبن",16],["تونة بالفاصوليا وجبن",14]]],
+["البيض",[["لحسة",10],["شكشوكة عدني جبن",10],["شكشوكة عدني",8],["شكشوكة عدني بالبطاطس",10],["شكشوكة عادي",8],["شكشوكة عادي جبن",10],["بيض طماط",8],["بيض فرن",8],["بيض عيون",8],["بيض سادة",7]]],
+["البازلاء",[["بازيلاء",10],["بازيلاء جبن",12],["بازيلاء بالفاصوليا",12],["بازيلاء بالبيض",14],["بازيلاء بالجبن والبيض",12],["بازيلاء بيض",14],["بازيلاء جبن",16]]],
+["المعصوب",[["معصوب ملكي بدون جبن",14],["معصوب ملكي جبن",16],["معصوب قشطه",12],["معصوب عادي",8],["معصوب عادي تمر",10],["معصوب عرايسي",18]]],
+["اللحم",[["لحم مقلقل",15],["لحم طماط",15],["لحم محموس",15],["لحم جبن",17],["لحم حمص",17],["لحم متبل",17],["لحم حاشي",17]]],
+["الكبدة",[["كبدة غنم",15],["كبده بلدي",20],["كبدة حاشي",12],["كبدة بالجبن",17],["كبدة بالحمص",17],["كبدة بالمتبل",17],["تقاطيع",15],["تقاطيع بالجبن",17],["تقاطيع بالمتبل",17],["تقاطيع بالحمص",17]]],
+["الفاصوليا",[["فاصوليا حمراء رطب",10],["فاصوليا بيضاء رطب",10],["فاصوليا حمراء ناشف",11],["فاصوليا محروق",11],["فاصوليا مع الجبن",12],["فاصوليا مع البيض",12],["فاصوليا مع البيض ناشف",13],["فاصوليا مع البيض محروق",13],["فاصوليا بالجبن والبيض",14],["فاصوليا مچمش",16]]],
+["الإدامات",[["ادام مشكل",8],["ادام تونه",14],["ادام لحم",16],["عقدة دجاج",15],["عقدة لحم",15],["سلته بالتونة",17],["قحسة لحم",18],["قحسة دجاج",16]]],
+["الدجاج",[["مقلقل دجاج",14],["مقلقل دجاج بالجبن",16],["دجاج بالمتبل",16],["دجاج بالحمص",16]]],
+["أطباق الطائف",[["مجنونة ادام",16],["مجنونه اجبان",16],["مجموع مشكل",18],["كشنة",8],["كشنة بالجبن",10],["شربة صغير",6],["شربة كبير",6],["صحن جبن",6],["صحن قشطة",6],["صحن عسل",6],["مثيل",6],["حمص",6]]],
+["المطبق",[["مطبق بيض سادة",5],["مطبق خضار",5],["مطبق دجاج",6],["مطبق لحم",7],["مطبق موز بالجبن",6],["مطبق جبن سائل",6],["مطبق جبن قشطة",7],["مطبق نوتيلا",7],["مطبق قشطة",7],["مطبق جبن مالح",7]]],
+["الفتات",[["عريكة",16],["عريكة عرايسي",18],["فتة عادي",7],["فتة تمر",8],["فتة بدون قشطه مع جبن",10],["فتة قشطة تمر",14],["فتة قشطة",12]]],
+["الخبز",[["ملوح",1],["ملوح بالسمن",3],["ملوح دبل",2],["ملوح دبل بالسمن",4],["خبز رطب",6]]],
+["المشروبات",[["حليب عدني",2],["شاهي عدني",2],["حليب شاهي",2],["شاهي سادة",1],["زنجبيل",2],["حليب زنجبيل",2],["حليب كافي",2],["بيبسي",3],["ببسي",2],["ماء",1]]]
+];
+let cat="الكل"; let cart={};
+let cats=["الكل",...data.map(d=>d[0])];
+document.getElementById("cats").innerHTML=cats.map(c=>`<button onclick="setCat('${c}')" class="${c===cat?'active':''}">${c}</button>`).join("");
+function setCat(c){cat=c;document.getElementById("cats").innerHTML=cats.map(x=>`<button onclick="setCat('${x}')" class="${x===cat?'active':''}">${x}</button>`).join("");render();}
 function render(){
-let q=document.getElementById('q').value;
-let html="";
-for(let cat in data){
-if(active!="الكل" && active!=cat) continue;
-let items=data[cat].filter(x=>x[0].includes(q));
-if(!items.length) continue;
-html+=`<div class="sec"><h2>${cat}</h2>`;
-items.forEach(it=>{
-html+=`<div class="card"><div><b>${it[0]}</b><br><small>${cat} • طازج</small></div><div class="price">${it[1]} ر.س<br><button class="add" onclick="add('${it[0]}')">+ أضف</button></div></div>`;
-});
-html+=`</div>`;
+ let q=document.getElementById("q").value.trim();
+ let html="";
+ data.forEach(([name,items])=>{
+  if(cat!=="الكل"&&cat!==name) return;
+  let filtered=items.filter(([n])=>!q||n.includes(q));
+  if(!filtered.length) return;
+  html+=`<h2>${name}</h2><div class="grid">`+filtered.map(([n,p])=>`<div class="card"><div><b>${n}</b><br><small>${name}</small></div><div style="display:flex;gap:10px;align-items:center"><span class="price">${p} ر.س</span><button class="add" onclick="add('${n}',${p})">+</button></div></div>`).join("")+`</div>`;
+ });
+ document.getElementById("list").innerHTML=html||"<p style='text-align:center'>ما فيه نتيجة</p>";
 }
-document.getElementById('menu').innerHTML=html;
-}
-function filter(){render();}
-function add(n){window.open("https://wa.me/966551003703?text="+encodeURIComponent("أبي أطلب: "+n)," _blank");}
-renderCats();render();
+function add(n,p){cart[n]=(cart[n]||{p,q:0});cart[n].q++;update();}
+function update(){let t=0,c=0;for(let k in cart){t+=cart[k].p*cart[k].q;c+=cart[k].q;}document.getElementById("total").innerText=`السلة: ${t} ريال | ${c} طبق`;}
+function clearCart(){cart={};update();}
+function order(){let t=0,msg="طلب جديد من مطعم شهاب الطائف%0A%0A";for(let k in cart){msg+=`• ${k} × ${cart[k].q} = ${cart[k].p*cart[k].q} ريال%0A`;t+=cart[k].p*cart[k].q;}if(!t){alert("اختر طبق أولاً");return;}msg+=`%0Aالإجمالي: ${t} ريال`;window.open("https://wa.me/966551003703?text="+msg);}
+render();
 </script>
 </body>
 </html>
