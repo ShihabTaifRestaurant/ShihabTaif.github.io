@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فول شهاب - الطائف</title>
+<style>
+body{font-family:Arial;background:#FFF8E7;margin:0;padding:15px}
+h1{text-align:center;color:#8B4513}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 2px 8px #ddd;text-align:center;padding-bottom:10px}
+.card img{width:100%;height:160px;object-fit:cover}
+.card h3{margin:8px 0 2px}
+.price{color:#C0392B;font-weight:bold}
+.nophoto{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between}
+a.btn{display:block;background:#25D366;color:#fff;text-align:center;padding:14px;border-radius:12px;text-decoration:none;font-size:18px;font-weight:bold;margin:20px 0}
+</style>
+</head>
+<body>
+<h1>🍲 فول شهاب - الطائف</h1>
+<p style="text-align:center">أطيب فول على الصاج</p>
+<div class="grid">
+<div class="card"><img src="IMG-20261219-WA0011.jpg"><h3>فول مشكل</h3><div class="price">15 ر.س</div></div>
+<div class="card"><img src="IMG-20261219-WA0012.jpg"><h3>فول بالحمص</h3><div class="price">15 ر.س</div></div>
+<div class="card"><img src="IMG-20261219-WA0013.jpg"><h3>فول قلابة</h3><div class="price">15 ر.س</div></div>
+<div class="card"><img src="IMG-20261219-WA0014.jpg"><h3>فول طاوة</h3><div class="price">15 ر.س</div></div>
+<div class="card"><img src="IMG-20261219-WA0015.jpg"><h3>فول جرة</h3><div class="price">15 ر.س</div></div>
+<div class="card"><img src="IMG-20261219-WA0016.jpg"><h3>فول بالتونة</h3><div class="price">18 ر.س</div></div>
+<div class="card"><img src="IMG-20261219-WA0017.jpg"><h3>فول صنعاني</h3><div class="price">15 ر.س</div></div>
+<div class="card"><img src="IMG-20261219-WA0018.jpg"><h3>فول بالجبن</h3><div class="price">16 ر.س</div></div>
+</div>
+<h2 style="text-align:center;margin-top:25px">أطباق أخرى</h2>
+<div class="nophoto"><span>عدس</span><b>12 ر.س</b></div>
+<div class="nophoto"><span>شكشوكة</span><b>14 ر.س</b></div>
+<div class="nophoto"><span>بيض</span><b>10 ر.س</b></div>
+<a class="btn" href="https://wa.me/966500000000">اطلب واتساب 📲</a>
+</body>
+</html>
