@@ -5,22 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مطعم شهاب</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#f6f1e7;color:#222}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#fdf6ec;color:#222}
 header{background:#8b1a1a;color:#fff;text-align:center;padding:16px}
 header h1{margin:0}header p{margin:4px 0 0;opacity:.9}
-.search{padding:12px;position:sticky;top:0;background:#f6f1e7;z-index:5}.search input{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;font-size:16px}
+.search{padding:12px;position:sticky;top:0;background:#fdf6ec;z-index:5}.search input{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;font-size:16px;background:#fff}
 .cats{display:flex;gap:8px;overflow:auto;padding:0 12px 6px}.cats button{white-space:nowrap;padding:9px 16px;border:0;border-radius:20px;background:#fff;cursor:pointer;font-size:15px}.cats button.on{background:#8b1a1a;color:#fff}
-.grid{padding:6px 12px 120px}.sec h2{margin:20px 0 10px;padding-bottom:6px;border-bottom:2px solid #8b1a1a22}
-.card{background:#fff;border-radius:14px;margin-bottom:10px;box-shadow:0 2px 8px #0001;display:flex;gap:12px;padding:12px;align-items:center;overflow:hidden}
-.card img{width:90px;height:90px;min-width:90px;object-fit:cover;border-radius:10px;background:#eee}
-.card .noimg{width:90px;height:90px;min-width:90px;border-radius:10px;background:#f0e6d2;display:flex;align-items:center;justify-content:center;font-size:28px}
-.card .t{flex:1;min-width:0;line-height:1.6}
-.card .t b{display:block;font-size:17px;line-height:1.5}
-.price{display:block;font-weight:bold;color:#8b1a1a;font-size:15px;margin-top:2px}
-.add{background:#8b1a1a;color:#fff;border:0;border-radius:10px;padding:10px 12px;font-size:15px;cursor:pointer;white-space:nowrap;flex-shrink:0}
-.cart{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;padding:10px;display:flex;align-items:center;gap:10px;justify-content:space-between;z-index:10}
-.cart span{font-size:14px;line-height:1.4;flex:1}
-.cart button{background:#25D366;border:0;color:#fff;padding:12px 16px;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;white-space:nowrap}
+.grid{padding:6px 12px 110px}.sec h2{margin:20px 8px 10px;font-size:20px}
+.card{background:#fff;border-radius:16px;margin-bottom:12px;box-shadow:0 2px 8px #0001;display:flex;gap:12px;padding:12px;align-items:center;overflow:hidden}
+.card img{width:95px;height:95px;min-width:95px;object-fit:cover;border-radius:12px;background:#eee}
+.card .noimg{width:95px;height:95px;min-width:95px;border-radius:12px;background:#f0e6d2;display:flex;align-items:center;justify-content:center;font-size:30px}
+.card .t{flex:1;min-width:0;text-align:center;line-height:1.6}
+.card .t b{display:block;font-size:19px;line-height:1.4}
+.price{display:block;font-weight:800;color:#8b1a1a;font-size:19px;margin-top:2px}
+.add{background:#16a34a;color:#fff;border:0;border-radius:12px;padding:12px 16px;font-size:16px;font-weight:bold;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.cart{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eee;padding:10px;display:flex;align-items:center;gap:8px;z-index:10}
+.cart span{font-size:16px;font-weight:600;flex:1}
+.clear{background:#eee;border:0;padding:12px 14px;border-radius:12px;font-size:15px;cursor:pointer}
+.cart button.order{background:#16a34a;border:0;color:#fff;padding:13px 18px;border-radius:12px;font-size:17px;font-weight:bold;cursor:pointer;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -28,9 +29,17 @@ header h1{margin:0}header p{margin:4px 0 0;opacity:.9}
 <div class="search"><input id="q" placeholder="ابحث عن طبق..." oninput="render()"></div>
 <div class="cats" id="cats"></div>
 <div class="grid" id="list"></div>
-<div class="cart"><span id="ct">السلة فارغة</span><button onclick="order()">اطلب واتساب</button></div>
+<div class="cart"><span id="ct">السلة: 0 ريال | 0 طبق</span><button class="clear" onclick="clearCart()">مسح</button><button class="order" onclick="order()">اطلب واتساب</button></div>
 <script>
 var imgs={
+"فول جرة":"IMG-20261219-WA0011.jpg",
+"فول قلابة":"IMG-20261219-WA0012.jpg",
+"فول طاوة":"IMG-20261219-WA0013.jpg",
+"فول بالجبن":"IMG-20261219-WA0018.jpg",
+"فول بالحمص":"IMG-20261219-WA0014.jpg",
+"فول صنعاني":"IMG-20261219-WA0015.jpg",
+"فول بالتونة":"IMG-20261219-WA0016.jpg",
+"فول مشكل":"IMG-20261219-WA0017.jpg",
 "مطبق جبن مالح":"IMG-20261220-WA0009.jpg",
 "مطبق جبن سائل":"IMG-20261220-WA0010.jpg",
 "مطبق خضار":"IMG-20261220-WA0011.jpg",
@@ -77,4 +86,137 @@ var items=[
 ["البازلاء","بازيلاء",10,""],
 ["البازلاء","بازيلاء جبن",12,""],
 ["البازلاء","بازيلاء بالفاصوليا",12,""],
-["البازلاء","بازيلاء بالجبن مع
+["البازلاء","بازيلاء بالجبن مع فاصولياء",14,""],
+["البازلاء","بازيلاء بالبيض",12,""],
+["البازلاء","بازيلاء بيض جبن",14,""],
+["البازلاء","بازيلاء مجمش",16,""],
+["المعصوب","معصوب ملكي بدون جبن",14,""],
+["المعصوب","معصوب ملكي جبن",16,""],
+["المعصوب","معصوب قشطه",12,""],
+["المعصوب","معصوب عادي",8,""],
+["المعصوب","معصوب عادي تمر",10,""],
+["المعصوب","معصوب عرايسي",18,""],
+["اللحم","لحم مقلقل",15,""],
+["اللحم","لحم طماط",15,""],
+["اللحم","لحم محموس",15,""],
+["اللحم","لحم جبن",17,""],
+["اللحم","لحم حمص",17,""],
+["اللحم","لحم متبل",17,""],
+["اللحم","لحم حاشي",17,""],
+["الكبدة","كبدة غنم",15,""],
+["الكبدة","كبده بلدي",20,""],
+["الكبدة","كبدة حاشي",12,""],
+["الكبدة","كبدة بالجبن",17,""],
+["الكبدة","كبدة بالحمص",17,""],
+["الكبدة","كبدة بالمتبل",17,""],
+["الكبدة","تقاطيع",15,""],
+["الكبدة","تقاطيع بالجبن",17,""],
+["الكبدة","تقاطيع بالمتبل",17,""],
+["الكبدة","تقاطيع بالحمص",17,""],
+["الفاصوليا","فاصوليا حمراء رطب",10,""],
+["الفاصوليا","فاصوليا بيضاء رطب",10,""],
+["الفاصوليا","فاصوليا حمراء ناشف",11,""],
+["الفاصوليا","فاصوليا محروق",11,""],
+["الفاصوليا","فاصوليا مع الجبن",12,""],
+["الفاصوليا","فاصوليا مع البيض",12,""],
+["الفاصوليا","فاصوليا مع البيض ناشف",13,""],
+["الفاصوليا","فاصوليا مع البيض محروق",13,""],
+["الفاصوليا","فاصوليا بالجبن والبيض",14,""],
+["الفاصوليا","فاصوليا مچمش",16,""],
+["الإدامات","ادام مشكل",8,""],
+["الإدامات","ادام تونه",14,""],
+["الإدامات","ادام لحم",16,""],
+["الإدامات","عقدة دجاج",15,""],
+["الإدامات","عقدة لحم",16,""],
+["الإدامات","سلته بالتونة",17,""],
+["الإدامات","قحسة لحم",18,""],
+["الإدامات","قحسة دجاج",16,""],
+["الدجاج","مقلقل دجاج",14,""],
+["الدجاج","مقلقل دجاج بالجبن",16,""],
+["الدجاج","دجاج بالمتبل",16,""],
+["الدجاج","دجاج بالحمص",16,""],
+["أطباق الطائف","مجنونة ادام",16,""],
+["أطباق الطائف","مجنونه اجبان",16,""],
+["أطباق الطائف","مجموع مشكل",18,""],
+["أطباق الطائف","حمسة حلوم",15,""],
+["أطباق الطائف","حمسة حلوم بالجبن",17,""],
+["أطباق الطائف","كشنه",8,""],
+["أطباق الطائف","كشنة بالجبن",10,""],
+["أطباق الطائف","شربة صغير",4,""],
+["أطباق الطائف","شربة كبير",6,""],
+["أطباق الطائف","صحن جبن",6,""],
+["أطباق الطائف","صحن قشطة",6,""],
+["أطباق الطائف","صحن عسل",6,""],
+["أطباق الطائف","مثيل",6,""],
+["أطباق الطائف","حمص",6,""],
+["أطباق الطائف","صحن سحاوق جبن صغير",4,""],
+["أطباق الطائف","صحن سحاوق كبير",6,""],
+["المطبق","مطبق بيض سادة",5,""],
+["المطبق","مطبق خضار",5,""],
+["المطبق","مطبق دجاج",6,""],
+["المطبق","مطبق لحم",6,""],
+["المطبق","مطبق موز",6,""],
+["المطبق","مطبق جبن سائل",6,""],
+["المطبق","مطبق جبن شيدر",7,""],
+["المطبق","مطبق نوتيلا",7,""],
+["المطبق","مطبق قشطة",7,""],
+["المطبق","مطبق جبن مالح",7,""],
+["الفتات","عريكة",16,""],
+["الفتات","عريكة عرايسي",18,""],
+["الفتات","فتة عادي",7,""],
+["الفتات","فتة تمر",8,""],
+["الفتات","فتة بدون قشطه مع جبن",10,""],
+["الفتات","فتة قشطة تمر",14,""],
+["الفتات","فتة قشطة",12,""],
+["الخبز","ملوح",1,""],
+["الخبز","ملوح بالسمن",3,""],
+["الخبز","ملوح دبل",2,""],
+["الخبز","ملوح دبل بالسمن",4,""],
+["الخبز","خبز رطب",6,""],
+["المشروبات","حليب عدني",2,""],
+["المشروبات","شاهي عدني",2,""],
+["المشروبات","حليب شاهي",2,""],
+["المشروبات","شاهي سادة",1,""],
+["المشروبات","زنجبيل",2,""],
+["المشروبات","حليب زنجبيل",2,""],
+["المشروبات","حليب كافي",2,""],
+["المشروبات","بيبسي",3,""],
+["المشروبات","ببسي",2,""],
+["المشروبات","ماء",1,""]
+];
+var cats=["الكل","الفول","العدس","التونة","البيض","البازلاء","المعصوب","اللحم","الكبدة","الفاصوليا","الإدامات","الدجاج","أطباق الطائف","المطبق","الفتات","الخبز","المشروبات"];
+var cur="الكل";var cart={};
+function renderCats(){
+document.getElementById("cats").innerHTML=cats.map(c=>'<button class="'+(c==cur?'on':'')+'" onclick="setCat(\''+c+'\')">'+c+'</button>').join('');
+}
+function setCat(c){cur=c;renderCats();render();}
+function render(){
+var q=document.getElementById("q").value||"";
+var html="";
+cats.slice(1).forEach(function(sec){
+if(cur!=="الكل"&&cur!==sec)return;
+var list=items.filter(i=>i[0]==sec&&i[1].includes(q));
+if(!list.length)return;
+html+="<div class=sec><h2>"+sec+"</h2>"+list.map(i=>{
+var img=imgs[i[1]]||"";
+return '<div class="card">'+(img?'<img src="'+img+'">':'<div class="noimg">🍽️</div>')+'<div class="t"><b>'+i[1]+'</b><span class="price">'+i[2]+' ريال</span></div><button class="add" onclick="addItem(\''+i[1]+'\')">+ اضف</button></div>';
+}).join('')+"</div>";
+});
+document.getElementById("list").innerHTML=html||"<p style='text-align:center'>لا توجد نتائج</p>";
+}
+function addItem(n){if(!cart[n])cart[n]=0;cart[n]++;setCart();}
+function clearCart(){cart={};setCart();}
+function setCart(){
+var keys=Object.keys(cart);
+var total=0;var count=0;keys.forEach(k=>{var it=items.find(x=>x[1]==k);total+=it[2]*cart[k];count+=cart[k];});
+document.getElementById("ct").innerText="السلة: "+total+" ريال | "+count+" طبق";
+}
+function order(){
+var keys=Object.keys(cart);if(!keys.length){alert("السلة فارغة");return;}
+var msg="طلب جديد من مطعم شهاب:%0A"+keys.map(k=>k+" x"+cart[k]).join("%0A");
+window.open("https://wa.me/966500000000?text="+msg);
+}
+renderCats();render();
+</script>
+</body>
+</html>
