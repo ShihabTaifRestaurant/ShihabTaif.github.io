@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مطعم شهاب</title>
+<title>مطعم شهاب الطائف</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#fdf6ec;color:#222}
 header{background:#8b1a1a;color:#fff;text-align:center;padding:16px}
@@ -25,7 +25,7 @@ header h1{margin:0}header p{margin:4px 0 0;opacity:.9}
 </style>
 </head>
 <body>
-<header><h1>مطعم شهاب</h1><p>أكل شعبي على أصوله - الدمام</p></header>
+<header><h1>مطعم شهاب الطائف</h1><p>أكل شعبي على أصوله - الدمام</p><p>رقم الحوالة: 0551003703</p></header>
 <div class="search"><input id="q" placeholder="ابحث عن طبق..." oninput="render()"></div>
 <div class="cats" id="cats"></div>
 <div class="grid" id="list"></div>
@@ -213,8 +213,8 @@ document.getElementById("ct").innerText="السلة: "+total+" ريال | "+coun
 }
 function order(){
 var keys=Object.keys(cart);if(!keys.length){alert("السلة فارغة");return;}
-var msg="طلب جديد من مطعم شهاب:%0A"+keys.map(k=>k+" x"+cart[k]).join("%0A");
-window.open("https://wa.me/966500000000?text="+msg);
+var msg="طلب جديد من مطعم شهاب الطائف:%0A"+keys.map(k=>k+" x"+cart[k]).join("%0A")+"%0Aرقم الحوالة: 0551003703";
+window.open("https://wa.me/966551003703?text="+msg);
 }
 renderCats();render();
 </script>
