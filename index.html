@@ -8,16 +8,19 @@
 *{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#f6f1e7;color:#222}
 header{background:#8b1a1a;color:#fff;text-align:center;padding:16px}
 header h1{margin:0}header p{margin:4px 0 0;opacity:.9}
-.search{padding:12px}.search input{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;font-size:16px}
-.cats{display:flex;gap:8px;overflow:auto;padding:0 12px}.cats button{white-space:nowrap;padding:9px 16px;border:0;border-radius:20px;background:#fff;cursor:pointer;font-size:15px}.cats button.on{background:#8b1a1a;color:#fff}
-.grid{padding:12px 12px 120px}.sec h2{margin:18px 0 10px}
-.card{background:#fff;border-radius:14px;overflow:hidden;margin-bottom:12px;box-shadow:0 2px 8px #0001;display:flex;gap:10px;padding:10px;align-items:center}
-.card img{width:90px;height:90px;object-fit:cover;border-radius:10px;background:#eee}
-.card .t{flex:1}.card .t b{font-size:17px}.card .t div{color:#666;font-size:13px}
-.price{font-weight:bold;color:#8b1a1a}
-.add{background:#8b1a1a;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:16px;cursor:pointer}
-.cart{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;padding:10px;display:flex;align-items:center;gap:10px;justify-content:space-between}
-.cart button{background:#25D366;border:0;color:#fff;padding:12px 18px;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer}
+.search{padding:12px;position:sticky;top:0;background:#f6f1e7;z-index:5}.search input{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;font-size:16px}
+.cats{display:flex;gap:8px;overflow:auto;padding:0 12px 6px}.cats button{white-space:nowrap;padding:9px 16px;border:0;border-radius:20px;background:#fff;cursor:pointer;font-size:15px}.cats button.on{background:#8b1a1a;color:#fff}
+.grid{padding:6px 12px 120px}.sec h2{margin:20px 0 10px;padding-bottom:6px;border-bottom:2px solid #8b1a1a22}
+.card{background:#fff;border-radius:14px;margin-bottom:10px;box-shadow:0 2px 8px #0001;display:flex;gap:12px;padding:12px;align-items:center;overflow:hidden}
+.card img{width:90px;height:90px;min-width:90px;object-fit:cover;border-radius:10px;background:#eee}
+.card .noimg{width:90px;height:90px;min-width:90px;border-radius:10px;background:#f0e6d2;display:flex;align-items:center;justify-content:center;font-size:28px}
+.card .t{flex:1;min-width:0;line-height:1.6}
+.card .t b{display:block;font-size:17px;line-height:1.5}
+.price{display:block;font-weight:bold;color:#8b1a1a;font-size:15px;margin-top:2px}
+.add{background:#8b1a1a;color:#fff;border:0;border-radius:10px;padding:10px 12px;font-size:15px;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.cart{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;padding:10px;display:flex;align-items:center;gap:10px;justify-content:space-between;z-index:10}
+.cart span{font-size:14px;line-height:1.4;flex:1}
+.cart button{background:#25D366;border:0;color:#fff;padding:12px 16px;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -28,77 +31,50 @@ header h1{margin:0}header p{margin:4px 0 0;opacity:.9}
 <div class="cart"><span id="ct">السلة فارغة</span><button onclick="order()">اطلب واتساب</button></div>
 <script>
 var imgs={
-"فول بالسمن":"IMG-20261219-WA0011.jpg",
-"فول بالجبن":"IMG-20261219-WA0018.jpg",
-"فول مشكل":"IMG-20261219-WA0012.jpg",
-"شكشوكة":"IMG-20261219-WA0012.jpg",
-"شكشوكة عدني":"IMG-20261219-WA0011.jpg",
-"بيض بالجبن":"IMG-20261219-WA0015.jpg",
-"بيض عدني":"IMG-20261219-WA0016.jpg",
-"بيض عيون":"IMG-20261219-WA0017.jpg",
 "مطبق جبن مالح":"IMG-20261220-WA0009.jpg",
 "مطبق جبن سائل":"IMG-20261220-WA0010.jpg",
 "مطبق خضار":"IMG-20261220-WA0011.jpg",
 "مطبق جبن شيدر":"IMG-20261220-WA0012.jpg",
 "مطبق قشطة":"IMG-20261220-WA0013.jpg",
-"مطبق تونة":"IMG-20261220-WA0014.jpg",
 "مطبق موز":"IMG-20261220-WA0015.jpg",
 "مطبق لحم":"IMG-20261220-WA0016.jpg",
-"مطبق دجاج":"IMG-20261220-WA0019.jpg",
-"مطبق خضار بالجبن":"IMG-20261220-WA0020.jpg"
+"مطبق دجاج":"IMG-20261220-WA0019.jpg"
 };
 var items=[
-["فطور","فول بالسمن",14,"فول بلدي بالسمن"],
-["فطور","فول بالجبن",16,"فول مع جبن"],
-["فطور","فول مشكل",18,"فول مشكل"],
-["فطور","شكشوكة",16,"بيض مع طماطم"],
-["فطور","شكشوكة عدني",16,"شكشوكة على الطريقة العدنية"],
-["فطور","بيض بالجبن",14,"بيض مع جبن"],
-["فطور","بيض عدني",14,"بيض عدني"],
-["فطور","بيض عيون",14,"بيض عيون"],
-["مطبق","مطبق جبن مالح",16,"مطبق جبن مالح"],
-["مطبق","مطبق جبن سائل",16,"مطبق جبن سائل"],
-["مطبق","مطبق خضار",16,"مطبق خضار"],
-["مطبق","مطبق جبن شيدر",18,"مطبق جبن شيدر"],
-["مطبق","مطبق قشطة",16,"مطبق قشطة"],
-["مطبق","مطبق تونة",18,"مطبق تونة"],
-["مطبق","مطبق موز",16,"مطبق موز"],
-["مطبق","مطبق لحم",18,"مطبق لحم"],
-["مطبق","مطبق دجاج",18,"مطبق دجاج"],
-["مطبق","مطبق خضار بالجبن",18,"مطبق خضار بالجبن"]
-];
-var cats=["الكل","فطور","مطبق"];
-var cur="الكل";var cart={};
-function renderCats(){
-document.getElementById("cats").innerHTML=cats.map(c=>'<button class="'+(c==cur?'on':'')+'" onclick="setCat(\''+c+'\')">'+c+'</button>').join('');
-}
-function setCat(c){cur=c;renderCats();render();}
-function render(){
-var q=document.getElementById("q").value||"";
-var html="";
-cats.slice(1).forEach(function(sec){
-if(cur!=="الكل"&&cur!==sec)return;
-var list=items.filter(i=>i[0]==sec&&i[1].includes(q));
-if(!list.length)return;
-html+="<div class=sec><h2>"+sec+"</h2>"+list.map(i=>{
-var img=imgs[i[1]]||"";
-return '<div class="card">'+(img?'<img src="'+img+'">':'')+'<div class="t"><b>'+i[1]+'</b><div>'+i[3]+'</div><div class="price">'+i[2]+' ر.س</div></div><button class="add" onclick="addItem(\''+i[1]+'\')">+ أضف</button></div>';
-}).join('')+"</div>";
-});
-document.getElementById("list").innerHTML=html||"<p style='text-align:center'>لا توجد نتائج</p>";
-}
-function addItem(n){if(!cart[n])cart[n]=0;cart[n]++;setCart();}
-function setCart(){
-var keys=Object.keys(cart);
-var total=0;keys.forEach(k=>{var it=items.find(x=>x[1]==k);total+=it[2]*cart[k];});
-document.getElementById("ct").innerText=keys.length?("الطلب: "+keys.map(k=>k+" x"+cart[k]).join(" ، ")+" | المجموع: "+total+" ر.س"):"السلة فارغة";
-}
-function order(){
-var keys=Object.keys(cart);if(!keys.length){alert("السلة فارغة");return;}
-var msg="طلب جديد من مطعم شهاب:%0A"+keys.map(k=>k+" x"+cart[k]).join("%0A");
-window.open("https://wa.me/966500000000?text="+msg);
-}
-renderCats();render();
-</script>
-</body>
-</html>
+["الفول","فول جرة",6,""],
+["الفول","فول قلابة",6,""],
+["الفول","فول طاوة",8,""],
+["الفول","فول بالجبن",10,""],
+["الفول","فول بالحمص",10,""],
+["الفول","فول صنعاني",10,""],
+["الفول","فول بالتونة",10,""],
+["الفول","فول مشكل",10,""],
+["العدس","عدس جرة",6,""],
+["العدس","عدس طاوة",8,""],
+["العدس","عدس بالجبن",10,""],
+["العدس","عدس صنعاني",10,""],
+["العدس","عدس بالحمص",10,""],
+["العدس","عدس بالتونة",10,""],
+["العدس","عدس مشكل",10,""],
+["التونة","تونة",10,""],
+["التونة","تونة جبن",12,""],
+["التونة","تونة مع البيض",12,""],
+["التونة","تونة بالجبن والبيض",14,""],
+["التونة","تونة برازيليا",12,""],
+["التونة","تونة برازيليا جبن",14,""],
+["التونة","تونة بالفاصوليا والبيض والجبن",16,""],
+["التونة","تونة بالفاصوليا وجبن",14,""],
+["البيض","لحسة",10,""],
+["البيض","شكشوكة عدني جبن",10,""],
+["البيض","شكشوكة عدني",8,""],
+["البيض","شكشوكة عدني بالبطاطس",10,""],
+["البيض","شكشوكه عادي",8,""],
+["البيض","شكشوكة عادي جبن",10,""],
+["البيض","بيض طماط",8,""],
+["البيض","بيض فرن",8,""],
+["البيض","بيض عيون",8,""],
+["البيض","بيض سادة",7,""],
+["البازلاء","بازيلاء",10,""],
+["البازلاء","بازيلاء جبن",12,""],
+["البازلاء","بازيلاء بالفاصوليا",12,""],
+["البازلاء","بازيلاء بالجبن مع
