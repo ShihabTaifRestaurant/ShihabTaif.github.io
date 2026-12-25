@@ -239,4 +239,26 @@ window.open("https://wa.me/966551003703?text="+msg);
 renderCats();render();
 </script>
 </body>
-</html>
+
+<<div id="orderType" style="position:fixed;bottom:72px;right:10px;left:10px;background:#fff;border:2px solid #8b1a1a;border-radius:14px;padding:10px;text-align:center;z-index:999;box-shadow:0 2px 10px #0003">
+<b>اختر نوع الطلب:</b>
+<button onclick="setType('سفري',this)" style="padding:10px 22px;margin:5px;border-radius:20px;border:2px solid #ddd;background:#fff;font-weight:bold">🥡 سفري</button>
+<button onclick="setType('محلي',this)" style="padding:10px 22px;margin:5px;border-radius:20px;border:2px solid #ddd;background:#fff;font-weight:bold">🍽️ محلي</button>
+</div>
+<script>
+let selectedType="";
+function setType(t,btn){
+selectedType=t;
+document.querySelectorAll("#orderType button").forEach(b=>{b.style.background="#fff";b.style.borderColor="#ddd";});
+btn.style.background="#eafff1";
+btn.style.borderColor="#25d366";
+}
+const oldOpen=window.open;
+window.open=function(url,target){
+if(url && url.includes("wa.me")){
+if(!selectedType){alert("اختر نوع الطلب: سفري أو محلي");return null;}
+url+=encodeURIComponent("\nنوع الطلب: "+selectedType);
+}
+return oldOpen(url,target);
+};
+</script>/html>
