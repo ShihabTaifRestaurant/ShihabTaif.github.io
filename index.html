@@ -15,8 +15,10 @@ header h1{margin:0;font-size:30px}header p{margin:6px 0}header a{color:#fff;font
 .card img{width:70px;height:70px;object-fit:cover;border-radius:10px;margin-left:10px;flex-shrink:0}
 .card .left{display:flex;align-items:center}
 .bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;padding:10px 12px;display:flex;justify-content:space-between;align-items:center}.wa{background:#16a34a;color:#fff;border:0;padding:12px 16px;border-radius:12px;font-weight:800;font-size:16px;cursor:pointer}.clear{background:#eee;border:0;padding:10px;border-radius:10px}
-.card{display:flex!important;align-items:center;gap:10px;height:auto!important}.card img{width:80px!important;height:80px!important;min-width:80px;object-fit:cover;position:static!important}.card .t{flex:1;min-width:0;text-align:center}.card .t b{display:block}.price{display:block} </style>
-<style>.card:not(:has(img)){padding-right:92px}</style></head>
+.card{display:flex!important;align-items:center;gap:10px;height:auto!important}.card img{width:80px!important;height:80px!important;min-width:80px;object-fit:cover;position:static!important}.card .t{flex:1;min-width:0;text-align:center}.card .t b{display:block}.price{display:block}
+</style>
+<style>.card:not(:has(img)){padding-right:92px}</style>
+</head>
 <body>
 <header><h1>مطعم شهاب الطائف</h1><p>أهلاً وسهلاً - اطلب من المنيو وارسله واتساب</p><a href="tel:0551003703">0551003703</a></header>
 <div class="type"><button id="btnTake" class="on" onclick="setType('سفري')">سفري</button><button id="btnDine" onclick="setType('محلي')">محلي</button></div>
@@ -34,9 +36,6 @@ var imgs={
 "فول بالتونة":"IMG-20261219-WA0016.jpg",
 "فول صنعاني":"IMG-20261219-WA0017.jpg",
 "فول بالجبن":"IMG-20261219-WA0018.jpg",
-"عدس جرة":"IMG-20261226-WA0003.jpg",
-"عدس طاوة":"IMG-20261226-WA0003.jpg",
-"تونة":"IMG-20261225-WA0001.jpg",
 "لحسة":"IMG-20261225-WA0002.jpg",
 "شكشوكة عدني جبن":"IMG-20261225-WA0003.jpg",
 "شكشوكة عدني":"IMG-20261225-WA0004.jpg",
@@ -56,8 +55,8 @@ var imgs={
 "ماء":"IMG-20261225-WA0018.jpg",
 "زنجبيل":"IMG-20261225-WA0019.jpg",
 "حليب شاهي":"IMG-20261225-WA0022.jpg",
-  "عدس جرة":"IMG-20261220-WA0021.jpg",
-"عدس طاوة":"IMG-20261220-WA0022.jpg",
+"عدس جره":"IMG-20261220-WA0021.jpg",
+"عدس طاوه":"IMG-20261220-WA0022.jpg",
 "عدس مشكل":"IMG-20261220-WA0023.jpg",
 "عدس بالجبن":"IMG-20261220-WA0024.jpg",
 "عدس صنعاني":"IMG-20261220-WA0025.jpg",
@@ -65,14 +64,14 @@ var imgs={
 "عدس بالتونة":"IMG-20261220-WA0027.jpg",
 "تونة":"IMG-20261222-WA0029.jpg",
 "تونة جبن":"IMG-20261222-WA0002.jpg",
-"تونة بيض":"IMG-20261222-WA0003.jpg",
-"تونة بيض جبن":"IMG-20261222-WA0004.jpg",
+"تونة مع البيض":"IMG-20261222-WA0003.jpg",
+"تونة بالجبن والبيض":"IMG-20261222-WA0004.jpg",
 "تونة بالفاصوليا":"IMG-20261222-WA0005.jpg",
 "تونة بالفاصوليا وجبن":"IMG-20261222-WA0006.jpg",
 "تونة بالفاصوليا والبيض":"IMG-20261222-WA0007.jpg",
 "تونة بالفاصوليا والبيض والجبن":"IMG-20261222-WA0008.jpg",
-"تونة بالبازيلاء":"IMG-20261222-WA0009.jpg",
-"تونة بالبازيلاء وجبن":"IMG-20261222-WA0010.jpg",
+"تونة بزالياء":"IMG-20261222-WA0009.jpg",
+"تونة بزالياء جبن":"IMG-20261222-WA0010.jpg",
 "تونة بالبازيلاء والبيض والجبن":"IMG-20261222-WA0011.jpg",
 "مطبق جبن مالح":"IMG-20261220-WA0009.jpg",
 "مطبق جبن سائل":"IMG-20261220-WA0010.jpg",
@@ -88,7 +87,7 @@ var imgs={
 var data=[
 ["الفول",[["فول جرة",6],["فول قلابة",6],["فول طاوة",8],["فول بالجبن",10],["فول بالحمص",10],["فول صنعاني",10],["فول بالتونة",10],["فول مشكل",10]]],
 ["العدس",[["عدس بالحمص",10],["عدس جره",6],["عدس بالجبن",10],["عدس صنعاني",10],["عدس مشكل",10],["عدس بالتونة",10],["عدس طاوه",8]]],
-["التونة",[["تونة",10],["تونة جبن",12],["تونة مع البيض",12],["تونة بالجبن والبيض",14],["تونة بزالياء ",12],["تونة بزالياء جبن",14],["تونة بالفاصوليا والبيض والجبن",16],["تونة بالفاصوليا وجبن",14]]],
+["التونة",[["تونة",10],["تونة جبن",12],["تونة مع البيض",12],["تونة بالجبن والبيض",14],["تونة بزالياء",12],["تونة بزالياء جبن",14],["تونة بالفاصوليا والبيض والجبن",16],["تونة بالفاصوليا وجبن",14]]],
 ["البيض",[["لحسة",10],["شكشوكة عدني جبن",10],["شكشوكة عدني",8],["شكشوكة عدني بالبطاطس",10],["شكشوكة عادي",8],["شكشوكة عادي جبن",10],["بيض طماط",8],["بيض فرن",8],["بيض عيون",7],["بيض سادة",7]]],
 ["البازلاء",[["بازيلاء",10],["بازيلاء جبن",12],["بازيلاء بالفاصوليا",12],["بازيلاء بالجبن مع فاصولياء",14],["بازيلاء بالبيض",12],["بازيلاء بيض جبن",14],["بازيلاء مجمش",16]]],
 ["المعصوب",[["معصوب ملكي بدون جبن",14],["معصوب ملكي جبن",16],["معصوب قشطه",12],["معصوب عادي",8],["معصوب عادي تمر",10],["معصوب عرايسي",18]]],
@@ -110,7 +109,7 @@ function renderCats(){var h='<button class="'+(cat=="الكل"?"on":"")+'" oncli
 function render(){var q=document.getElementById("q").value;var html="";for(var s=0;s<data.length;s++){if(cat!="الكل" && cat!=data[s][0]) continue;html+='<div class="sec"><h2>'+data[s][0]+'</h2>';for(var j=0;j<data[s][1].length;j++){var nm=data[s][1][j][0];var pr=data[s][1][j][1];if(q && nm.indexOf(q)==-1) continue;var img=imgs[nm]?'<img src="'+imgs[nm]+'">':'';html+='<div class="card"><div class="left">'+img+'<div><b>'+nm+'</b><div class="price">'+pr+' ريال</div></div></div><button class="add" onclick="addItem(\''+nm+'\','+pr+')">+ اضف</button></div>';}html+='</div>';}document.getElementById("list").innerHTML=html;var t=0;var c=0;for(var k in cart){t+=cart[k].qty*cart[k].price;c+=cart[k].qty;}document.getElementById("total").innerText=t;document.getElementById("count").innerText=c;}
 function addItem(n,p){if(!cart[n]) cart[n]={price:p,qty:0};cart[n].qty++;render();}
 document.getElementById("q").addEventListener("input",render);
-function order(){var keys=Object.keys(cart);if(!keys.length){alert("السلة فاضية");return;}var msg="طلب جديد من مطعم شهاب الطائف%0Aالنوع: "+orderType+"%0A%0A";for(var i=0;i<keys.length;i++){var k=keys[i];msg+=k+" × "+cart[k].qty+" = "+(cart[k].qty*cart[k].price)+" ريال%0A";}var t=0;for(var k2 in cart){t+=cart[k2].qty*cart[k2].price;}msg+="%0Aالاجمالي: "+t+" ريال";window.open("https://wa.me/966551003703?text="+msg);}
+function order(){var keys=Object.keys(cart);if(!keys.length){alert("السلة فاضية");return;}var msg="طلب جديد من مطعم شهاب الطائف%0Aالنوع: "+orderType+"%0A%0A";for(var i=0;i<keys.length;i++){var k=keys[i];msg+=k+" × "+cart[k].qty+" = "+(cart[k].qty*cart[k].price)+" ريال%0A";}var t=0;for(var k2 in cart){t+=cart[k2].qty*cart[k2].price;}msg+="%0Aالاجمالي: "+t+" ريال";window.open("https://wa.me"+msg);}
 renderCats();render();
 </script>
 </body>
