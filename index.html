@@ -102,6 +102,7 @@ var data=[
 ["الخبز",[["ملوح",1],["ملوح بالسمن",3],["ملوح دبل",2],["ملوح دبل بالسمن",4],["خبز رطب",6]]],
 ["المشروبات",[["حليب عدني",2],["شاهي عدني",2],["حليب شاهي",2],["شاهي سادة",1],["زنجبيل",2],["حليب زنجبيل",2],["حليب كافي",2],["بيبسي",2],["ببسي",3],["ماء",1]]]
 ];
+  data.forEach(function(s){s[1]=s[1].filter(function(it){return it[0]!="لحم مقلقل";});});
 var cart={};var cat="الكل";var orderType="سفري";
 function setType(t){orderType=t;document.getElementById("btnTake").className=t=="سفري"?"on":"";document.getElementById("btnDine").className=t=="محلي"?"on":"";}
 function setCat(c){cat=c;renderCats();render();}
