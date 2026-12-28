@@ -19,7 +19,56 @@ header h1{margin:0;font-size:30px}header p{margin:6px 0}header a{color:#fff;font
 </style>
 <style>.card:not(:has(img)){padding-right:92px}</style>
 </head>
-<body>
+<script>
+(function(){
+var THING='shihabtaif-8k4m2x9q7';
+var ADMIN=new URLSearchParams(location.search).get('admin')==='8k4m';
+var off=[];
+function nameOf(c){
+ if(!c.dataset.itemName){
+  var lines=(c.innerText||'').split('\n').map(function(s){return s.trim()}).filter(Boolean);
+  c.dataset.itemName=lines[0]||'';
+ }
+ return c.dataset.itemName;
+}
+function save(){
+ fetch('https://dweet.io/dweet/for/'+THING+'?off='+encodeURIComponent(off.length?off.join('|'):'none')).catch(function(){});
+}
+function apply(){
+ document.querySelectorAll('.card').forEach(function(c){
+  var n=nameOf(c); if(!n)return;
+  var isOff=off.indexOf(n)>=0;
+  c.style.display=(isOff&&!ADMIN)?'none':'';
+  c.style.opacity=(isOff&&ADMIN)?'0.45':'';
+  if(ADMIN&&!c.querySelector('.toggleBtn')){
+   var b=document.createElement('button');
+   b.className='toggleBtn';
+   b.style.cssText='width:100%;padding:10px;margin-top:8px;border:0;border-radius:8px;font-size:16px;background:#c0392b;color:#fff';
+   b.onclick=function(){
+    var i=off.indexOf(n);
+    if(i>=0)off.splice(i,1);else off.push(n);
+    save();apply();
+   };
+   c.appendChild(b);
+  }
+  var btn=c.querySelector('.toggleBtn');
+  if(btn){btn.textContent=isOff?'تشغيل':'إيقاف';btn.style.background=isOff?'#27ae60':'#c0392b';}
+ });
+}
+function load(){
+ fetch('https://dweet.io/get/latest/dweet/for/'+THING)
+ .then(function(r){return r.json()})
+ .then(function(d){
+  var v=d&&d.with&&d.with[0]&&d.with[0].content&&d.with[0].content.off;
+  off=(!v||v==='none')?[]:String(v).split('|');
+  apply();
+ }).catch(function(){apply()});
+}
+load();
+setInterval(apply,1000);
+setInterval(load,15000);
+})();
+    </script><body><style>.card[style*="display: none"]{display:none!important}</style>
 <header><h1>مطعم شهاب الطائف</h1><p>أهلاً وسهلاً - اطلب من المنيو وارسله واتساب</p><a href="tel:0551003703">0551003703</a></header>
 <div class="type"><button id="btnTake" class="on" onclick="setType('سفري')">سفري</button><button id="btnDine" onclick="setType('محلي')">محلي</button></div>
 <div class="search"><input id="q" placeholder="ابحث عن طبق... فول، معصوب، مطبق..."></div>
