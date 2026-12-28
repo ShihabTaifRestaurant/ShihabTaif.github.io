@@ -32,7 +32,7 @@ function nameOf(c){
  return c.dataset.itemName;
 }
 function save(){
- fetch('https://dweet.io/dweet/for/'+THING+'?off='+encodeURIComponent(off.length?off.join('|'):'none')).catch(function(){});
+ fetch('https://dweet.cc/dweet/for/'+THING+'?off='+encodeURIComponent(off.length?off.join('|'):'none')).catch(function(){});
 }
 function apply(){
  document.querySelectorAll('.card').forEach(function(c){
@@ -56,7 +56,7 @@ function apply(){
  });
 }
 function load(){
- fetch('https://dweet.io/get/latest/dweet/for/'+THING)
+ fetch('https://dweet.cc/get/latest/dweet/for/'+THING)
  .then(function(r){return r.json()})
  .then(function(d){
   var v=d&&d.with&&d.with[0]&&d.with[0].content&&d.with[0].content.off;
